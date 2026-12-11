@@ -138,6 +138,11 @@ export default function AttackScreen({ id, fight, cfg, now, onJoin, onAct }: Pro
                 <span>{me.temp ? EFFECTS[me.temp.effect].label : ""}</span>
                 <span>{a.tempUsed ? 0 : 1}</span>
               </span>
+              {id > 0 && a.joined && !dead && !a.tempUsed && !fight.outcome && (
+                <span className={`weapon-chance ${level === 0 ? "warn" : ""}`}>
+                  {level === 0 ? "No distraction: the defender will reply. Wait for Main's Flash." : `Distraction ${level}: safe to throw`}
+                </span>
+              )}
             </button>
           </div>
         </div>

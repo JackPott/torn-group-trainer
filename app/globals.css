@@ -161,6 +161,7 @@ h2 { font-size: 14px; margin: 0 0 8px; text-transform: uppercase; letter-spacing
 .weapon-name { font-weight: bold; }
 .weapon-stats { display: flex; justify-content: space-between; width: 100%; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .weapon-chance { font-size: 11px; color: var(--amber); font-variant-numeric: tabular-nums; }
+.weapon-chance.warn { color: var(--red); font-weight: bold; }
 
 .own { margin-top: 8px; }
 .own-row { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 3px; font-variant-numeric: tabular-nums; }

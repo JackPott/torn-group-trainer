@@ -44,8 +44,9 @@ export default function Page() {
         <div>
           <h1>Group Attack Trainer</h1>
           <p>
-            You control all three attackers. Start the fight with any attacker, join with the other two, land the temps, then
-            strike while the distraction counter is up. Unofficial practice tool; numbers are approximations.
+            You control all three attackers. Start the fight with any attacker and join with the other two. Main throws the
+            Flash first, the assistants throw their temps behind it, then everyone keeps attacking so each strike lands while
+            that attacker's distraction counter is up. Unofficial practice tool; numbers are approximations.
           </p>
         </div>
         <div className="topbar-actions">

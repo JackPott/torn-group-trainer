@@ -97,7 +97,7 @@ export const DEFAULT_CONFIG: Config = {
     name: "Defender",
     role: "Defender",
     totalStats: 1_000_000_000,
-    // Tuned so the happy path wins roughly half the time (npm run simulate).
+    // Life values are realistic for the levels involved (wiki/life.md). Balance is tuned through stats instead.
     life: 5_200,
     primary: { name: "M4A1 Colt Carbine", damage: 57.5, accuracy: 49.5, clip: 30, spareClips: 2, rounds: [3, 5] },
     secondary: BERETTA,
@@ -107,7 +107,8 @@ export const DEFAULT_CONFIG: Config = {
     {
       name: "Main Attacker",
       role: "Main",
-      totalStats: 250_000_000,
+      // Tuned so the target sequence wins about 83% of the time (npm run simulate).
+      totalStats: 380_000_000,
       life: 4_000,
       primary: { name: "9mm Uzi", damage: 67.5, accuracy: 45.5, clip: 30, spareClips: 2, rounds: [3, 5] },
       secondary: BERETTA,

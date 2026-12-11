@@ -38,6 +38,14 @@ export interface LogEntry {
   tone: "good" | "bad" | "neutral";
 }
 
+export interface ActionRecord {
+  at: number;
+  by: number;
+  slot: Slot;
+  /** The actor's distraction level in force for this action, before it reset. */
+  level: number;
+}
+
 export interface FirstStrike {
   distraction: number;
   replyChance: number;
@@ -54,8 +62,8 @@ export interface FightState {
   /** Expiry timestamp (ms) per active effect on the defender. */
   effects: Partial<Record<EffectKind, number>>;
   attackers: AttackerState[];
-  /** Every aggressive action, used to derive per-attacker distraction. */
-  actions: { at: number; by: number }[];
+  /** Every aggressive action, used to derive per-attacker distraction and the debrief. */
+  actions: ActionRecord[];
   log: LogEntry[];
   outcome: Outcome | null;
   /** Conditions at the moment the main attacker first used a weapon. */
@@ -318,7 +326,7 @@ export function act(s: FightState, cfg: Config, id: number, slot: Slot, now: num
   a.lastTurnAt = now;
   if (aggressive) {
     a.lastActionAt = now;
-    n.actions.push({ at: now, by: id });
+    n.actions.push({ at: now, by: id, slot, level });
   }
 
   if (n.defenderLife <= 0) {
