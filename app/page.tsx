@@ -6,6 +6,7 @@ import { act, createFight, FightState, join, tick } from "@/lib/engine";
 import AttackScreen from "@/components/AttackScreen";
 import Debrief from "@/components/Debrief";
 import FightLog from "@/components/FightLog";
+import SequenceDiagram from "@/components/SequenceDiagram";
 import Settings from "@/components/Settings";
 
 export default function Page() {
@@ -43,11 +44,14 @@ export default function Page() {
       <header className="topbar">
         <div>
           <h1>Group Attack Trainer</h1>
-          <p>
-            You control all three attackers. Start the fight with any attacker and join with the other two. Main throws the
-            Flash first, the assistants throw their temps behind it, then everyone keeps attacking so each strike lands while
-            that attacker's distraction counter is up. Unofficial practice tool; numbers are approximations.
-          </p>
+          <div className="intro">
+            <p>
+              You control all three attackers. Start the fight with any attacker and join with the other two. Main throws the
+              Flash first, the assistants throw their temps behind it, then everyone keeps attacking so each strike lands while
+              that attacker's distraction counter is up. Unofficial practice tool; numbers are approximations.
+            </p>
+            <SequenceDiagram />
+          </div>
         </div>
         <div className="topbar-actions">
           <span className="clock">{elapsed.toFixed(1)}s</span>
